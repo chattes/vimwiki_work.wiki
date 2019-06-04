@@ -70,3 +70,12 @@ Summary report @ 16:44:37(+0530) 2019-06-04
     200: 600
 
 ```
+
+#### Generating report in HTML
+
+``` artillery run -o poi_load get_poi.yml ```
+
+The above command will generate the report in json and write to a file poi_load.
+In order to view the html file use command
+
+```  artillery report poi_load ```
