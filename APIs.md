@@ -79,3 +79,28 @@ The above command will generate the report in json and write to a file poi_load.
 In order to view the html file use command
 
 ```  artillery report poi_load ```
+
+
+If Want to run for 50 Concurrent Users sending say 50000 request. The config
+should be
+
+```yaml
+yml 
+config:
+  target: 'http://localhost:8082/api'
+  phases:
+    - duration: 1
+      arrivalCount: 50
+  payload:
+    path: "./latlng.csv"
+    fields:
+      - "lat"
+      - "lng"
+      - "zoomlevel"
+scenarios:
+  - flow:
+      - loop:
+          - get:
+              url: "/findnearby?lat={{ lat }}&lng={{ lng }}&zoomlevel={{ zoomlevel }}"
+        count: 1000
+```
