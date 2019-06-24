@@ -1,3 +1,22 @@
+###### Components
+
+WebApp (ReactJS)
+
+Server
+
+* Nginx Web Server
+* NodeJS Application Server
+* NodeJS Map Server(Serves the Map that you see)
+Serves Map
+
+* Local Mongo DB Server
+Stores Point Of Interest data and Airports Information data
+
+* File Server
+Stores Files
+
+
+
 #### High Level TroubleShooting Airasia
 
 
