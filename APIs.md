@@ -85,7 +85,7 @@ If Want to run for 50 Concurrent Users sending say 50000 request. The config
 should be
 
 ```yaml
-yml 
+yml
 config:
   target: 'http://localhost:8082/api'
   phases:
