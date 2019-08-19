@@ -1,4 +1,4 @@
-###### Components
+[](######) Components
 
 WebApp (ReactJS)
 
@@ -142,4 +142,11 @@ $ pm2 start tile-server-gl-light — —mbtiles {path of the maps} —port {port
 * Once Servers are running we can view logs and system informtion using
 ```
 pm2 monit
+```
+
+
+Installing tileserver gives EACCESS errors
+
+```
+npm install -g --unsafe-perm=true --allow-root tileserver-gl-light
 ```
