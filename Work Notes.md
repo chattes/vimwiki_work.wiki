@@ -18,4 +18,12 @@ Cache Clean
 
 ```
 sudo apt-get clean
+
 ```
+
+
+
+### Random Notes
+
+/ads
+/var/lib/mongodb
