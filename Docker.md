@@ -1,4 +1,4 @@
-## Docker Notes
+[###](###) Docker Notes
 
 #### Cleanup
 
@@ -49,4 +49,34 @@ services:
     # will use docker hub's redis prebuilt image from here:
     # https://hub.docker.com/_/redis/
     image: "redis:alpine"
+```
+
+
+#### Example - NodeJS + Raspberyy pi
+
+A very simple Dockerfile example to build a nodeJS container for raspberrypi
+and run a global npm node command
+
+
+```
+
+FROM arm32v7/node:10.6.0
+# RUN apk add --virtual .build-dependencies curl make
+RUN apt-get install make curl
+
+## Set npm path
+
+ENV NPM_CONFIG_PREFIX=/home/node/.npm-global
+
+## Set npm in OS Path
+ENV PATH="/home/node/.npm-global/bin:${PATH}"
+WORKDIR /app
+
+
+## Change user to node user- Never run as root
+USER node
+COPY zurich_switzerland.mbtiles /app
+RUN npm install -g pm2 tileserver-gl-light
+CMD tileserver-gl-light
+
 ```
